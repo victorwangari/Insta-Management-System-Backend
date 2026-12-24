@@ -16,6 +16,13 @@ class BaseConfig:
 
     FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
+    SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+    SUPABASE_PUBLISHABLE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
+    SUPABASE_SECRET_KEY = os.getenv("SUPABASE_SECRET_KEY", "")
+    SUPABASE_STORAGE_BUCKET = os.getenv(
+        "SUPABASE_STORAGE_BUCKET", "carpet-photos"
+    )
+
 
 class DevelopmentConfig(BaseConfig):
     DEBUG = True

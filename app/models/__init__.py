@@ -30,6 +30,7 @@ from app.models.system import (
     AuditLog,
     BusinessSetting,
     CustomerCreditTransaction,
+    UserProfile,
 )
 from app.models.invoices import InvoiceSnapshot
 __all__ = [
@@ -56,5 +57,6 @@ __all__ = [
     "AuditLog",
     "BusinessSetting",
     "CustomerCreditTransaction",
+    "UserProfile",
     "CommissionAdjustment",
 ]

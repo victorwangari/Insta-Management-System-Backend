@@ -125,3 +125,63 @@ class AuditLog(db.Model):
         default=utc_now,
         index=True,
     )
+
+
+class UserProfile(db.Model):
+    __tablename__ = "user_profiles"
+
+    __table_args__ = (
+        db.Index(
+            "uq_user_profiles_single_owner",
+            "role",
+            unique=True,
+            postgresql_where=db.text("role = 'owner'"),
+            sqlite_where=db.text("role = 'owner'"),
+        ),
+        db.CheckConstraint(
+            "role IN ('owner', 'receptionist')",
+            name="ck_user_profiles_valid_role",
+        ),
+    )
+
+    id = db.Column(
+        db.String(36),
+        primary_key=True,
+        default=generate_uuid,
+    )
+
+    supabase_user_id = db.Column(
+        db.String(36),
+        nullable=False,
+        unique=True,
+        index=True,
+    )
+
+    full_name = db.Column(db.String(150), nullable=False)
+    email = db.Column(db.String(150))
+
+    role = db.Column(
+        db.String(20),
+        nullable=False,
+        default="receptionist",
+        index=True,
+    )
+
+    is_active = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True,
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+
+    updated_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+        onupdate=utc_now,
+    )
